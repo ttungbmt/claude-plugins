@@ -1,0 +1,20 @@
+{
+  "name": "ttungbmt",
+  "owner": {
+    "name": "ttungbmt"
+  },
+  "description": "Personal Claude Code plugin marketplace.",
+  "plugins": [
+    {
+      "name": "matt-wip",
+      "description": "Matt Pocock's in-progress skills, loaded straight from mattpocock/skills. Beta: they can change or disappear at any time.",
+      "homepage": "https://github.com/mattpocock/skills/tree/main/skills/in-progress",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills/in-progress"
+      },
+      "skills": ["."]
+    }
+  ]
+}

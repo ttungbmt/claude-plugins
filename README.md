@@ -1,6 +1,26 @@
 # claude-plugins
 
-A [Claude Code](https://code.claude.com) workspace with its tools managed by [mise](https://mise.jdx.dev) and its agent plugins managed by [allagents](https://github.com/allagentsdev/allagents).
+A [Claude Code](https://code.claude.com) workspace with its tools managed by [mise](https://mise.jdx.dev) and its agent plugins managed by [allagents](https://github.com/allagentsdev/allagents). It is also the `ttungbmt` plugin marketplace.
+
+## Marketplace
+
+| Plugin | Source | What it adds |
+| --- | --- | --- |
+| `matt-wip@ttungbmt` | [mattpocock/skills, `in-progress`](https://github.com/mattpocock/skills/tree/main/skills/in-progress) | Matt Pocock's in-progress (beta) skills, such as `/matt-wip:ea` |
+
+`matt-wip` holds no copies: it points at the upstream directory, so skills Matt adds, renames or removes arrive with the next plugin update.
+
+```bash
+claude plugin marketplace add ttungbmt/claude-plugins --scope project
+claude plugin install matt-wip@ttungbmt --scope project
+```
+
+To update:
+
+```bash
+claude plugin marketplace update ttungbmt
+claude plugin update matt-wip@ttungbmt --scope project
+```
 
 ## Setting up a new machine
 
@@ -16,7 +36,7 @@ mise run setup      # register marketplaces at project scope, allagents update
 
 `mise run setup` is safe to run again.
 
-## Plugins
+## Plugins used in this repo
 
 | Plugin | Source | What it adds |
 | --- | --- | --- |
@@ -39,5 +59,6 @@ To add a plugin:
 | --- | --- |
 | `mise.toml`, `mise.lock`, `.mise/locks/` | Tool versions |
 | `.mise/tasks/setup` | Bootstrap task |
+| `.claude-plugin/marketplace.json` | The `ttungbmt` marketplace |
 | `.allagents/workspace.yaml` | Declared plugins and clients |
 | `.claude/settings.json` | Enabled plugins and marketplaces, written by `mise run setup` |
