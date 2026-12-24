@@ -1,0 +1,24 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      allagents:
+        specifier: 1.30.1
+        version: 1.30.1
+
+packages:
+
+  allagents@1.30.1:
+    resolution: {integrity: sha512-N7nW6JtjSz0QxK9DVFfLt6yW+OFAHJPrttVr3aWwtdtxntUWKiuBYbkmCe8OLz+7VjY9jZMlzBFl1hCMfTw0VQ==}
+    engines: {bun: '>=1.0.0', node: '>=22.19.0'}
+    hasBin: true
+
+snapshots:
+
+  allagents@1.30.1: {}

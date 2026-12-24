@@ -1,0 +1,22 @@
+[tools]
+# Runtimes
+python = "3.13"
+node = "lts" # needed by the npm: tools
+
+# Package managers
+uv = "latest"
+
+# CLIs
+gh = "latest"
+"npm:allagents" = "latest"
+
+[env]
+# Make uv use mise's Python instead of downloading its own copy
+UV_PYTHON_PREFERENCE = "only-system"
+
+[settings]
+# Auto-activate the uv-managed .venv when entering this directory
+python.uv_venv_auto = true
+# Pin resolved tool versions in mise.lock so every clone gets the same ones.
+# Bump with `mise upgrade`, then commit mise.lock and .mise/locks/.
+lockfile = true

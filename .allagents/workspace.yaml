@@ -1,0 +1,13 @@
+# AllAgents workspace. Apply changes with: mise run setup
+version: 2
+
+clients:
+  - name: claude
+    install: native
+
+repositories: []
+
+# New marketplace: also add it to .mise/tasks/setup
+plugins:
+  # Matt Pocock skills (mattpocock/skills)
+  - mattpocock-skills@mattpocock
