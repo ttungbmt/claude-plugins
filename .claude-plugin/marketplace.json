@@ -6,6 +6,11 @@
   "description": "Personal Claude Code plugin marketplace.",
   "plugins": [
     {
+      "name": "kit",
+      "description": "Personal toolkit: set up a repo with mise, allagents and agent skills.",
+      "source": "./plugins/kit"
+    },
+    {
       "name": "matt-wip",
       "description": "Matt Pocock's in-progress skills, loaded straight from mattpocock/skills. Beta: they can change or disappear at any time.",
       "homepage": "https://github.com/mattpocock/skills/tree/main/skills/in-progress",

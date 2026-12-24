@@ -7,7 +7,7 @@ clients:
 
 repositories: []
 
-# New marketplace: also add it to .mise/tasks/setup
+# New marketplace: claude plugin marketplace add <owner/repo> --scope project
 plugins:
   # Matt Pocock skills (mattpocock/skills)
   - mattpocock-skills@mattpocock

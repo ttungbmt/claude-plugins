@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+#MISE description="Bootstrap a fresh clone: Python env, plugin marketplaces, agent plugins"
+# Managed by /kit:init-repo (ttungbmt/claude-plugins); edit it there.
+set -euo pipefail
+cd "${MISE_PROJECT_ROOT:-.}"
+
+for cmd in claude allagents node; do
+  if ! command -v "$cmd" >/dev/null; then
+    echo "$cmd is not on PATH. Install Claude Code from https://code.claude.com, the rest with: mise install" >&2
+    exit 1
+  fi
+done
+
+if [[ -f pyproject.toml ]]; then
+  uv sync
+fi
+
+# .claude/settings.json (extraKnownMarketplaces) is the list of marketplaces, as "name source".
+marketplaces="$(node -e '
+  const settings = JSON.parse(require("fs").readFileSync(".claude/settings.json", "utf8"));
+  for (const [name, { source }] of Object.entries(settings.extraKnownMarketplaces ?? {}))
+    console.log(name, source.repo ?? source.url ?? source.path);
+')"
+
+# Catch a plugin whose marketplace was never declared; it would fail on other machines.
+declared=" $(cut -d' ' -f1 <<<"$marketplaces" | tr '\n' ' ') "
+while read -r name; do
+  if [[ -n "$name" && "$declared" != *" $name "* ]]; then
+    echo "Marketplace '$name' is used in .allagents/workspace.yaml but not declared." >&2
+    echo "Run: claude plugin marketplace add <owner/repo> --scope project" >&2
+    exit 1
+  fi
+done < <(sed -nE 's/^ *- *[A-Za-z0-9._-]+@([A-Za-z0-9._-]+) *(#.*)?$/\1/p' .allagents/workspace.yaml | sort -u)
+
+# Register at project scope only, never globally.
+while read -r name source <&3; do
+  [[ -n "$name" ]] || continue
+  claude plugin marketplace add "$source" --scope project
+  # Writes .allagents/marketplaces.json, machine-local and gitignored.
+  allagents plugin marketplace add "$source" --name "$name" --scope project
+done 3<<<"$marketplaces"
+
+# allagents (seen in 1.29.4 and 1.30.0) rejects the whole Claude plugin inventory
+# when it contains a plugin with scope "session", which Orca injects via
+# CLAUDE_CODE_PLUGIN_DIRS. Outside Orca the variable is unset and this is a no-op.
+env -u CLAUDE_CODE_PLUGIN_DIRS allagents update

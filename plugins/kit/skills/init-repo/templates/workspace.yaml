@@ -1,0 +1,15 @@
+# AllAgents workspace. Apply changes with: mise run setup
+version: 2
+
+clients:
+  - name: claude
+    install: native
+
+repositories: []
+
+# New marketplace: claude plugin marketplace add <owner/repo> --scope project
+plugins:
+  # Matt Pocock skills (mattpocock/skills)
+  - mattpocock-skills@mattpocock
+  # Matt Pocock in-progress (beta) skills, see ttungbmt/claude-plugins
+  - matt-wip@ttungbmt

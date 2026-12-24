@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
+    },
+    "ttungbmt": {
+      "source": {
+        "source": "github",
+        "repo": "ttungbmt/claude-plugins"
+      }
+    }
+  }
+}

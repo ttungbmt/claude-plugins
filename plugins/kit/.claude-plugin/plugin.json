@@ -1,0 +1,8 @@
+{
+  "name": "kit",
+  "description": "Personal toolkit: set up a repo with mise, allagents and agent skills.",
+  "author": {
+    "name": "ttungbmt"
+  },
+  "repository": "https://github.com/ttungbmt/claude-plugins"
+}

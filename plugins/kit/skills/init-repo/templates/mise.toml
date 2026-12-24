@@ -1,0 +1,11 @@
+[tools]
+# Runtimes
+node = "lts" # needed by the npm: tools
+
+# CLIs
+"npm:allagents" = "latest"
+
+[settings]
+# Pin resolved tool versions in mise.lock so every clone gets the same ones.
+# Bump with `mise upgrade`, then commit mise.lock and .mise/locks/.
+lockfile = true

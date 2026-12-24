@@ -6,9 +6,29 @@ A [Claude Code](https://code.claude.com) workspace with its tools managed by [mi
 
 | Plugin | Source | What it adds |
 | --- | --- | --- |
+| `kit@ttungbmt` | [`plugins/kit`](plugins/kit) | `/kit:init-repo`: set up a repo with mise, allagents and agent skills |
 | `matt-wip@ttungbmt` | [mattpocock/skills, `in-progress`](https://github.com/mattpocock/skills/tree/main/skills/in-progress) | Matt Pocock's in-progress (beta) skills, such as `/matt-wip:ea` |
 
 `matt-wip` holds no copies: it points at the upstream directory, so skills Matt adds, renames or removes arrive with the next plugin update.
+
+### Starting a project
+
+Install `kit` once per machine, at user scope so it works in repos that have no setup yet:
+
+```bash
+claude plugin marketplace add ttungbmt/claude-plugins
+claude plugin install kit@ttungbmt
+```
+
+Then, in any repo, tell Claude Code what the project is:
+
+```
+/kit:init-repo Python project, uses GitHub Issues
+```
+
+Run it again to refresh the `setup` and `update` tasks. To update the plugin itself, run `claude plugin update kit@ttungbmt`.
+
+### Using matt-wip
 
 ```bash
 claude plugin marketplace add ttungbmt/claude-plugins --scope project
@@ -45,7 +65,7 @@ mise run setup      # register marketplaces at project scope, allagents update
 To add a plugin:
 
 1. Add it to `plugins` in `.allagents/workspace.yaml`.
-2. If it comes from a new marketplace, add that marketplace to `.mise/tasks/setup`.
+2. If it comes from a new marketplace, run `claude plugin marketplace add <owner/repo> --scope project`.
 3. Run `mise run setup`, then start a new Claude Code session.
 4. Commit the changes, including `.claude/settings.json`.
 
@@ -62,8 +82,8 @@ To add a plugin:
 | Path | Purpose |
 | --- | --- |
 | `mise.toml`, `mise.lock`, `.mise/locks/` | Tool versions |
-| `.mise/tasks/setup` | Bootstrap task |
-| `.mise/tasks/update` | Plugin update task |
+| `plugins/kit/` | The `kit` plugin |
+| `.mise/tasks/` | `setup` and `update`, symlinked to the templates in `plugins/kit/` |
 | `.claude-plugin/marketplace.json` | The `ttungbmt` marketplace |
 | `.allagents/workspace.yaml` | Declared plugins and clients |
 | `.claude/settings.json` | Enabled plugins and marketplaces, written by `mise run setup` |
