@@ -49,6 +49,10 @@ To add a plugin:
 3. Run `mise run setup`, then start a new Claude Code session.
 4. Commit the changes, including `.claude/settings.json`.
 
+## Updating plugins
+
+`mise run update` updates every plugin enabled in `.claude/settings.json` to its latest version. `mise run setup` only installs missing plugins. Afterwards, run `/reload-plugins` in open Claude Code sessions.
+
 ## Updating tool versions
 
 `mise.toml` holds version requests (`latest`, `lts`, `3.13`); `mise.lock` together with `.mise/locks/` pins the actual versions. To upgrade, run `mise upgrade`, then commit `mise.lock` and `.mise/locks/`.
@@ -59,6 +63,7 @@ To add a plugin:
 | --- | --- |
 | `mise.toml`, `mise.lock`, `.mise/locks/` | Tool versions |
 | `.mise/tasks/setup` | Bootstrap task |
+| `.mise/tasks/update` | Plugin update task |
 | `.claude-plugin/marketplace.json` | The `ttungbmt` marketplace |
 | `.allagents/workspace.yaml` | Declared plugins and clients |
 | `.claude/settings.json` | Enabled plugins and marketplaces, written by `mise run setup` |
