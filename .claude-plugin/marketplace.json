@@ -20,6 +20,17 @@
         "path": "skills/in-progress"
       },
       "skills": ["."]
+    },
+    {
+      "name": "playwright-cli",
+      "description": "Microsoft's Playwright CLI skill, loaded straight from microsoft/playwright-cli. Needs the playwright-cli command.",
+      "homepage": "https://github.com/microsoft/playwright-cli",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/microsoft/playwright-cli.git",
+        "path": "skills"
+      },
+      "skills": ["."]
     }
   ]
 }

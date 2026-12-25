@@ -8,6 +8,7 @@ A [Claude Code](https://code.claude.com) workspace with its tools managed by [mi
 | --- | --- | --- |
 | `kit@ttungbmt` | [`plugins/kit`](plugins/kit) | `/kit:init-repo`: set up a repo with mise, allagents and agent skills |
 | `matt-wip@ttungbmt` | [mattpocock/skills, `in-progress`](https://github.com/mattpocock/skills/tree/main/skills/in-progress) | Matt Pocock's in-progress (beta) skills, such as `/matt-wip:ea` |
+| `playwright-cli@ttungbmt` | [microsoft/playwright-cli, `skills`](https://github.com/microsoft/playwright-cli/tree/main/skills) | Microsoft's skill for browser automation with `playwright-cli` |
 
 `matt-wip` holds no copies: it points at the upstream directory, so skills Matt adds, renames or removes arrive with the next plugin update.
 
@@ -41,6 +42,23 @@ To update:
 claude plugin marketplace update ttungbmt
 claude plugin update matt-wip@ttungbmt --scope project
 ```
+
+### Using playwright-cli
+
+Like `matt-wip`, it points at the upstream directory. It holds only the skill, so also add the command to the repo's `mise.toml`:
+
+```toml
+"npm:@playwright/cli" = "latest"
+```
+
+Then install the plugin:
+
+```bash
+claude plugin marketplace add ttungbmt/claude-plugins --scope project
+claude plugin install playwright-cli@ttungbmt --scope project
+```
+
+The skill follows upstream's main branch while `mise.lock` pins the command, so run `mise upgrade` when you update the plugin.
 
 ## Setting up a new machine
 
