@@ -116,8 +116,8 @@ To add a plugin:
 | Path | Purpose |
 | --- | --- |
 | `mise.toml`, `mise.lock`, `.mise/locks/` | Tool versions |
-| `plugins/kit/` | The `kit` plugin |
-| `.mise/tasks/` | `repo:setup` and `plugins:update`, symlinked to the templates in `plugins/kit/` |
+| `plugins/kit/` | The `kit` plugin, with its tests in `tests/`: `mise run repo:test` |
+| `.mise/` | `repo:setup`, `plugins:update` and `lib/plugins.js` are symlinks to the templates in `plugins/kit/`; `repo:test` belongs to this repo |
 | `.claude-plugin/marketplace.json` | The `ttungbmt` marketplace |
 | `.allagents/workspace.yaml` | Declared plugins and clients |
 | `.claude/settings.json` | Enabled plugins and marketplaces, written by `mise run repo:setup` |

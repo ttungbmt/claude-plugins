@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#MISE description="Run this repo's tests"
+#USAGE long_about #"""
+#USAGE When: after changing a plugin in plugins/, before committing.
+#USAGE
+#USAGE Steps:
+#USAGE   1. Run every plugins/<name>/tests/*.test.js with Node's test runner, in throwaway repos with fake CLIs.
+#USAGE
+#USAGE Changes: nothing in the repo.
+#USAGE Safe to run again: yes.
+#USAGE """#
+set -euo pipefail
+cd "${MISE_PROJECT_ROOT:-.}"
+exec node --test "plugins/*/tests/*.test.js"

@@ -18,21 +18,21 @@ set -euo pipefail
 # their current version (seen in 1.30.1), so update them through Claude Code.
 cd "${MISE_PROJECT_ROOT:-.}"
 
-mapfile -t plugins < <(grep -oE '"[^"@]+@[^"]+": *true' .claude/settings.json | cut -d'"' -f2)
-if ((${#plugins[@]} == 0)); then
+# No mapfile: macOS still ships bash 3.2.
+plugins="$(node .mise/lib/plugins.js enabled)"
+if [[ -z "$plugins" ]]; then
   echo "No enabled plugins found in .claude/settings.json" >&2
   exit 1
 fi
 
 # Keep going past a failure so one broken plugin doesn't block the rest.
 failed=()
-mapfile -t marketplaces < <(printf '%s\n' "${plugins[@]##*@}" | sort -u)
-for marketplace in "${marketplaces[@]}"; do
+while read -r marketplace <&3; do
   claude plugin marketplace update "$marketplace" || failed+=("marketplace $marketplace")
-done
-for plugin in "${plugins[@]}"; do
+done 3< <(sed 's/.*@//' <<<"$plugins" | sort -u)
+while read -r plugin <&3; do
   claude plugin update "$plugin" --scope project || failed+=("$plugin")
-done
+done 3<<<"$plugins"
 
 if ((${#failed[@]})); then
   printf 'Failed to update: %s\n' "${failed[@]}" >&2

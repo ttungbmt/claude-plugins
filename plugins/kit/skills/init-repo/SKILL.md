@@ -36,11 +36,13 @@ Then act on its report:
 
 - `MERGE`: the file was there first, so its plugins and tools are deliberate choices. Add only what the tasks need (`node`, `npm:allagents`, `lockfile = true`, a marketplace declaration for every plugin) and what step 2 chose, keeping every existing entry and comment.
 - `REMOVED`: an earlier version of this skill wrote that task under a short name. Change every mention of `mise run setup` and `mise run update` in the repo to `mise run repo:setup` and `mise run plugins:update`.
-- `CONFLICT`: show the user how their task differs from the template and ask whether to replace it. Move project-specific steps into a task of their own, named `<domain>:<verb>` (`.mise/tasks/<domain>/<verb>`), with a `#MISE description` and a `#USAGE long_about` like the templates have.
+- `CONFLICT`: show the user how their file differs from the template and ask whether to replace it. Move project-specific steps into a task of their own, named `<domain>:<verb>` (`.mise/tasks/<domain>/<verb>`), with a `#MISE description` and a `#USAGE long_about` like the templates have.
 
 Edit `mise.toml` and `.allagents/workspace.yaml` to match step 2. Declare each new marketplace with `claude plugin marketplace add <owner/repo> --scope project`.
 
 Done when no `MERGE`, `REMOVED` or `CONFLICT` line is left unhandled.
+
+The two tasks read the plugin list through `.mise/lib/plugins.js`. If the repo has a task that checks its setup, have it print `node .mise/lib/plugins.js problems`.
 
 ## 4. Install and verify
 

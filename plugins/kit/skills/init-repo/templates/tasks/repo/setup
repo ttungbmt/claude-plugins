@@ -5,8 +5,8 @@
 #USAGE
 #USAGE Steps:
 #USAGE   1. Check that claude, allagents and node are on PATH.
-#USAGE   2. Create the Python environment with `uv sync`, if there is a pyproject.toml.
-#USAGE   3. Stop if a plugin in .allagents/workspace.yaml uses an undeclared marketplace.
+#USAGE   2. Stop if a plugin in .allagents/workspace.yaml uses an undeclared marketplace.
+#USAGE   3. Create the Python environment with `uv sync`, if there is a pyproject.toml.
 #USAGE   4. Register the marketplaces from .claude/settings.json with Claude Code and allagents, at project scope.
 #USAGE   5. Install the missing plugins with `allagents update`.
 #USAGE
@@ -24,26 +24,16 @@ for cmd in claude allagents node; do
   fi
 done
 
+# "name source" per line. Fails if a plugin's marketplace was never declared, since it would fail on other machines.
+marketplaces="$(node .mise/lib/plugins.js marketplaces)"
+
 if [[ -f pyproject.toml ]]; then
-  uv sync
-fi
-
-# .claude/settings.json (extraKnownMarketplaces) is the list of marketplaces, as "name source".
-marketplaces="$(node -e '
-  const settings = JSON.parse(require("fs").readFileSync(".claude/settings.json", "utf8"));
-  for (const [name, { source }] of Object.entries(settings.extraKnownMarketplaces ?? {}))
-    console.log(name, source.repo ?? source.url ?? source.path);
-')"
-
-# Catch a plugin whose marketplace was never declared; it would fail on other machines.
-declared=" $(cut -d' ' -f1 <<<"$marketplaces" | tr '\n' ' ') "
-while read -r name; do
-  if [[ -n "$name" && "$declared" != *" $name "* ]]; then
-    echo "Marketplace '$name' is used in .allagents/workspace.yaml but not declared." >&2
-    echo "Run: claude plugin marketplace add <owner/repo> --scope project" >&2
+  if ! command -v uv >/dev/null; then
+    echo "uv is not on PATH. Add it to mise.toml, then run: mise install" >&2
     exit 1
   fi
-done < <(sed -nE 's/^ *- *[A-Za-z0-9._-]+@([A-Za-z0-9._-]+) *(#.*)?$/\1/p' .allagents/workspace.yaml | sort -u)
+  uv sync
+fi
 
 # Register at project scope only, never globally.
 while read -r name source <&3; do

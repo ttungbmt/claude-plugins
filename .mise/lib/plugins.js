@@ -1,0 +1,1 @@
+../../plugins/kit/skills/init-repo/templates/lib/plugins.js

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Scaffold the mise and allagents setup into the git repo at $1 (default: cwd).
-# Always refreshes the managed tasks; never overwrites the other files.
+# Always refreshes the managed files; never overwrites the other files.
 set -euo pipefail
 
 templates="$(cd "$(dirname "${BASH_SOURCE[0]}")/../templates" && pwd)"
@@ -10,18 +10,22 @@ echo "Repo: $PWD"
 
 mkdir -p .mise/tasks .allagents .claude
 
-for task in repo/setup plugins/update; do
-  dest=".mise/tasks/$task"
-  if cmp -s "$templates/tasks/$task" "$dest"; then
+# The tasks need lib/plugins.js, so all three go together.
+manage() {
+  local src="$templates/$1" dest=".mise/$1"
+  if cmp -s "$src" "$dest"; then
     echo "unchanged  $dest"
   elif [[ -e "$dest" ]] && ! grep -q 'Managed by /kit:init-repo' "$dest"; then
-    echo "CONFLICT   $dest exists and is not managed; compare with $templates/tasks/$task"
+    echo "CONFLICT   $dest exists and is not managed; compare with $src"
   else
     mkdir -p "$(dirname "$dest")"
-    install -m 755 "$templates/tasks/$task" "$dest"
+    install -m "$2" "$src" "$dest"
     echo "written    $dest"
   fi
-done
+}
+manage lib/plugins.js 644
+manage tasks/repo/setup 755
+manage tasks/plugins/update 755
 
 # Earlier versions wrote these tasks as .mise/tasks/setup and .mise/tasks/update.
 for old in setup update; do
