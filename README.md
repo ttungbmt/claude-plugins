@@ -85,10 +85,10 @@ git clone https://github.com/ttungbmt/claude-plugins.git
 cd claude-plugins
 mise trust          # mise won't load the repo's config until it's trusted
 mise install        # python, node, uv, gh, allagents at the versions in mise.lock
-mise run setup      # register marketplaces at project scope, allagents update
+mise run repo:setup # register marketplaces at project scope, allagents update
 ```
 
-`mise run setup` is safe to run again.
+`mise run repo:setup` is safe to run again.
 
 ## Plugins used in this repo
 
@@ -100,12 +100,12 @@ To add a plugin:
 
 1. Add it to `plugins` in `.allagents/workspace.yaml`.
 2. If it comes from a new marketplace, run `claude plugin marketplace add <owner/repo> --scope project`.
-3. Run `mise run setup`, then start a new Claude Code session.
+3. Run `mise run repo:setup`, then start a new Claude Code session.
 4. Commit the changes, including `.claude/settings.json`.
 
 ## Updating plugins
 
-`mise run update` updates every plugin enabled in `.claude/settings.json` to its latest version. `mise run setup` only installs missing plugins. Afterwards, run `/reload-plugins` in open Claude Code sessions.
+`mise run plugins:update` updates every plugin enabled in `.claude/settings.json` to its latest version. `mise run repo:setup` only installs missing plugins. Afterwards, run `/reload-plugins` in open Claude Code sessions.
 
 ## Updating tool versions
 
@@ -117,7 +117,7 @@ To add a plugin:
 | --- | --- |
 | `mise.toml`, `mise.lock`, `.mise/locks/` | Tool versions |
 | `plugins/kit/` | The `kit` plugin |
-| `.mise/tasks/` | `setup` and `update`, symlinked to the templates in `plugins/kit/` |
+| `.mise/tasks/` | `repo:setup` and `plugins:update`, symlinked to the templates in `plugins/kit/` |
 | `.claude-plugin/marketplace.json` | The `ttungbmt` marketplace |
 | `.allagents/workspace.yaml` | Declared plugins and clients |
-| `.claude/settings.json` | Enabled plugins and marketplaces, written by `mise run setup` |
+| `.claude/settings.json` | Enabled plugins and marketplaces, written by `mise run repo:setup` |

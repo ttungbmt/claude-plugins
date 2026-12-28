@@ -7,7 +7,7 @@ argument-hint: "[what the project is, tools or plugins it needs]"
 
 # Init repo
 
-Give the current repo a reproducible setup: tools pinned by mise, plugins declared for allagents, and the `setup` and `update` tasks. The script writes the fixed parts; you fit the rest to the project.
+Give the current repo a reproducible setup: tools pinned by mise, plugins declared for allagents, and the `repo:setup` and `plugins:update` tasks. The script writes the fixed parts; you fit the rest to the project.
 
 ## 1. Explore
 
@@ -35,21 +35,22 @@ bash "${CLAUDE_SKILL_DIR}/scripts/scaffold.sh"
 Then act on its report:
 
 - `MERGE`: the file was there first, so its plugins and tools are deliberate choices. Add only what the tasks need (`node`, `npm:allagents`, `lockfile = true`, a marketplace declaration for every plugin) and what step 2 chose, keeping every existing entry and comment.
-- `CONFLICT`: show the user how their task differs from the template and ask whether to replace it. Move project-specific steps into a task of their own.
+- `REMOVED`: an earlier version of this skill wrote that task under a short name. Change every mention of `mise run setup` and `mise run update` in the repo to `mise run repo:setup` and `mise run plugins:update`.
+- `CONFLICT`: show the user how their task differs from the template and ask whether to replace it. Move project-specific steps into a task of their own, named `<domain>:<verb>` (`.mise/tasks/<domain>/<verb>`), with a `#MISE description` and a `#USAGE long_about` like the templates have.
 
 Edit `mise.toml` and `.allagents/workspace.yaml` to match step 2. Declare each new marketplace with `claude plugin marketplace add <owner/repo> --scope project`.
 
-Done when no `MERGE` or `CONFLICT` line is left unhandled.
+Done when no `MERGE`, `REMOVED` or `CONFLICT` line is left unhandled.
 
 ## 4. Install and verify
 
 ```bash
-mise trust && mise install && mise lock && mise run setup
+mise trust && mise install && mise lock && mise run repo:setup
 ```
 
 Done when all of these hold:
 
-- `mise run setup` exits 0.
+- `mise run repo:setup` exits 0.
 - `claude plugin list --json` shows every plugin in `workspace.yaml` as enabled for this repo.
 - `git status` shows only files you meant to add; `.allagents/marketplaces.json` is absent from it.
 

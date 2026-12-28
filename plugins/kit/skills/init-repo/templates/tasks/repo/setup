@@ -1,5 +1,18 @@
 #!/usr/bin/env bash
 #MISE description="Bootstrap a fresh clone: Python env, plugin marketplaces, agent plugins"
+#USAGE long_about #"""
+#USAGE When: on a fresh clone after `mise install`, or after adding a plugin. Installs only what is missing; to upgrade plugins, run plugins:update.
+#USAGE
+#USAGE Steps:
+#USAGE   1. Check that claude, allagents and node are on PATH.
+#USAGE   2. Create the Python environment with `uv sync`, if there is a pyproject.toml.
+#USAGE   3. Stop if a plugin in .allagents/workspace.yaml uses an undeclared marketplace.
+#USAGE   4. Register the marketplaces from .claude/settings.json with Claude Code and allagents, at project scope.
+#USAGE   5. Install the missing plugins with `allagents update`.
+#USAGE
+#USAGE Changes: .venv, .allagents/, .claude/settings.json and the plugins on this machine. Uses the network.
+#USAGE Safe to run again: yes.
+#USAGE """#
 # Managed by /kit:init-repo (ttungbmt/claude-plugins); edit it there.
 set -euo pipefail
 cd "${MISE_PROJECT_ROOT:-.}"

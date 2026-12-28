@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
 #MISE description="Update this repo's agent plugins to their latest versions"
+#USAGE long_about #"""
+#USAGE When: to get new plugin versions. To install missing plugins, run repo:setup.
+#USAGE
+#USAGE Steps:
+#USAGE   1. List the plugins enabled in .claude/settings.json.
+#USAGE   2. Refresh each of their marketplaces.
+#USAGE   3. Update each plugin at project scope. A failure doesn't stop the rest; failures are listed at the end.
+#USAGE
+#USAGE Changes: the plugins on this machine. Uses the network. Run /reload-plugins in open Claude Code sessions afterwards.
+#USAGE Safe to run again: yes.
+#USAGE """#
 # Managed by /kit:init-repo (ttungbmt/claude-plugins); edit it there.
 set -euo pipefail
 

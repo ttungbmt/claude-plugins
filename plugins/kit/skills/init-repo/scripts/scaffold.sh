@@ -10,15 +10,25 @@ echo "Repo: $PWD"
 
 mkdir -p .mise/tasks .allagents .claude
 
-for task in setup update; do
+for task in repo/setup plugins/update; do
   dest=".mise/tasks/$task"
   if cmp -s "$templates/tasks/$task" "$dest"; then
     echo "unchanged  $dest"
   elif [[ -e "$dest" ]] && ! grep -q 'Managed by /kit:init-repo' "$dest"; then
     echo "CONFLICT   $dest exists and is not managed; compare with $templates/tasks/$task"
   else
+    mkdir -p "$(dirname "$dest")"
     install -m 755 "$templates/tasks/$task" "$dest"
     echo "written    $dest"
+  fi
+done
+
+# Earlier versions wrote these tasks as .mise/tasks/setup and .mise/tasks/update.
+for old in setup update; do
+  dest=".mise/tasks/$old"
+  if [[ -f "$dest" ]] && grep -q 'Managed by /kit:init-repo' "$dest"; then
+    rm "$dest"
+    echo "REMOVED    $dest is now a grouped task; update what still mentions it"
   fi
 done
 

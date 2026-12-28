@@ -1,4 +1,4 @@
-# AllAgents workspace. Apply changes with: mise run setup
+# AllAgents workspace. Apply changes with: mise run repo:setup
 version: 2
 
 clients:
