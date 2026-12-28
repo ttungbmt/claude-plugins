@@ -9,6 +9,7 @@ A [Claude Code](https://code.claude.com) workspace with its tools managed by [mi
 | `kit@ttungbmt` | [`plugins/kit`](plugins/kit) | `/kit:init-repo`: set up a repo with mise, allagents and agent skills |
 | `matt-wip@ttungbmt` | [mattpocock/skills, `in-progress`](https://github.com/mattpocock/skills/tree/main/skills/in-progress) | Matt Pocock's in-progress (beta) skills, such as `/matt-wip:ea` |
 | `playwright-cli@ttungbmt` | [microsoft/playwright-cli, `skills`](https://github.com/microsoft/playwright-cli/tree/main/skills) | Microsoft's skill for browser automation with `playwright-cli` |
+| `mastery-of-mermaid@ttungbmt` | [flatrick/agent-skills, `mastery-of-mermaid`](https://github.com/flatrick/agent-skills/tree/main/mastery-of-mermaid) | Skill for writing and validating Mermaid diagrams |
 
 `matt-wip` holds no copies: it points at the upstream directory, so skills Matt adds, renames or removes arrive with the next plugin update.
 
@@ -59,6 +60,23 @@ claude plugin install playwright-cli@ttungbmt --scope project
 ```
 
 The skill follows upstream's main branch while `mise.lock` pins the command, so run `mise upgrade` when you update the plugin.
+
+### Using mastery-of-mermaid
+
+It points at the upstream directory, pinned to a commit because upstream is a small personal repo. Upstream has no license, so don't copy its files here. To validate diagrams, the skill needs `mmdc`, so add it to the repo's `mise.toml`:
+
+```toml
+"npm:@mermaid-js/mermaid-cli" = "latest"
+```
+
+Then install the plugin:
+
+```bash
+claude plugin marketplace add ttungbmt/claude-plugins --scope project
+claude plugin install mastery-of-mermaid@ttungbmt --scope project
+```
+
+To update the skill, review the upstream changes, then change `sha` in `.claude-plugin/marketplace.json`.
 
 ## Setting up a new machine
 
