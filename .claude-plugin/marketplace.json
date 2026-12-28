@@ -34,13 +34,12 @@
     },
     {
       "name": "mastery-of-mermaid",
-      "description": "Write and validate Mermaid diagrams, loaded straight from flatrick/agent-skills at a pinned commit. Needs the mmdc command to validate.",
+      "description": "Write and validate Mermaid diagrams, loaded straight from flatrick/agent-skills. Needs the mmdc command to validate.",
       "homepage": "https://github.com/flatrick/agent-skills/tree/main/mastery-of-mermaid",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/flatrick/agent-skills.git",
-        "path": "mastery-of-mermaid",
-        "sha": "555e319c37ee5957ed858ad350cd678dc28b29b5"
+        "path": "mastery-of-mermaid"
       },
       "skills": ["."]
     }

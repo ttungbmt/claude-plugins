@@ -63,7 +63,7 @@ The skill follows upstream's main branch while `mise.lock` pins the command, so 
 
 ### Using mastery-of-mermaid
 
-It points at the upstream directory, pinned to a commit because upstream is a small personal repo. Upstream has no license, so don't copy its files here. To validate diagrams, the skill needs `mmdc`, so add it to the repo's `mise.toml`:
+Like `matt-wip`, it points at the upstream directory, so each plugin update brings whatever is on upstream's main branch. It isn't pinned: allagents 1.30.1 rejects `sha` in a plugin source, and upstream has no tags. Upstream has no license, so don't copy its files here. To validate diagrams, the skill needs `mmdc`, so add it to the repo's `mise.toml`:
 
 ```toml
 "npm:@mermaid-js/mermaid-cli" = "latest"
@@ -75,8 +75,6 @@ Then install the plugin:
 claude plugin marketplace add ttungbmt/claude-plugins --scope project
 claude plugin install mastery-of-mermaid@ttungbmt --scope project
 ```
-
-To update the skill, review the upstream changes, then change `sha` in `.claude-plugin/marketplace.json`.
 
 ## Setting up a new machine
 
